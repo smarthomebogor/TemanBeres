@@ -314,9 +314,9 @@ html.hp .mob-bar{display:flex}
 <main>
   <div class="wrap hero">
     <div>
-      <div class="badge">📍 Ready: Kota & Kabupaten Bogor • Kota lain segera menyusul</div>
+      <div class="badge" id="heroBadge">📍 Ready: Kota &amp; Kabupaten Bogor • Kota lain segera menyusul</div>
       <h1>Rumah bersih, kendaraan kinclong, antar-jemput beres.</h1>
-      <p>Mulai dari basmi rayap, cuci motor/mobil, kuras toren, bersih rumah, ojek langganan, stepin motor mogok, hingga pendampingan ke rumah sakit. Saat ini ready untuk area <strong>Kota dan Kabupaten Bogor</strong>. Cukup bayar DP, tim kami datang sesuai jadwal.</p>
+      <p>Mulai dari basmi rayap, cuci motor/mobil, kuras toren, bersih rumah, ojek langganan, stepin motor mogok, hingga pendampingan ke rumah sakit. Saat ini ready untuk area <strong id="heroReadyAreas">Kota dan Kabupaten Bogor</strong>. Cukup bayar DP, tim kami datang sesuai jadwal.</p>
       <div class="cta">
         <a class="btn" href="#booking">Booking & hitung DP</a>
         <a class="btn alt" href="#layanan">Lihat semua layanan</a>
@@ -439,7 +439,7 @@ html.hp .mob-bar{display:flex}
                   <option value="Kabupaten Bogor">Kabupaten Bogor</option>
                 </optgroup>
                 <optgroup label="Belum Tersedia">
-                  <option value="luar">Di luar Kota & Kabupaten Bogor (Segera Menyusul)</option>
+                  <option value="luar">Di luar area ready (Segera Menyusul)</option>
                 </optgroup>
               </select>
             </label>
@@ -517,13 +517,13 @@ html.hp .mob-bar{display:flex}
       <details><summary>Kapan sisa pembayaran dilakukan?</summary><p>Setelah pekerjaan selesai dan kamu puas dengan hasilnya, pembayaran sisa bisa dilakukan via transfer atau tunai langsung ke tim di lokasi.</p></details>
       <details><summary>Seperti apa ojek langganan dan pendampingan ke rumah sakit?</summary><p>Ojek langganan memakai rute dan jam tetap dengan pengendara yang sama. Pendamping RS menjemput, menemani pendaftaran dan antrean poli, lalu mengantar pulang (tidak termasuk biaya obat/tindakan medis).</p></details>
       <details><summary>Motor mogok di jalan, apa yang terjadi setelah DP?</summary><p>Admin segera menghubungimu via WhatsApp untuk memastikan titik lokasi GPS dan tujuan bengkel/SPBU terdekat. Layanan ini mendorong motor dengan kaki (stepin) jarak dekat. Motor dengan ban bocor parah atau rem macet mungkin tidak bisa di-stepin.</p></details>
-      <details><summary>Area layanan di mana saja?</summary><p>Saat ini layanan Temanberes <strong>ready untuk Kota dan Kabupaten Bogor saja</strong>. Wilayah lain seperti Jabodetabek, Bandung, Semarang, dan Surabaya menyusul bertahap.</p></details>
+      <details><summary>Area layanan di mana saja?</summary><p>Saat ini layanan Temanberes <strong>ready untuk <span id="faqReadyAreas">Kota dan Kabupaten Bogor</span> saja</strong>. Wilayah lain yang berstatus Segera Hadir akan dibuka bertahap.</p></details>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="th"></span> Temanberes — Jasa kebersihan, ojek langganan, dan pendamping rumah sakit (Ready: Kota & Kab. Bogor).</div>
+  <div class="wrap">© <span id="th"></span> Temanberes — Jasa kebersihan, ojek langganan, dan pendamping rumah sakit (Ready: <span id="footerReadyAreas">Kota &amp; Kab. Bogor</span>).</div>
 </footer>
 
 <div class="mob-bar" id="mobBar">
@@ -621,9 +621,9 @@ function renderGrid(){
   });
 }
 
-document.querySelectorAll(".tab").forEach(function(t){
+document.querySelectorAll(".filter-bar .tab").forEach(function(t){
   t.onclick = function(){
-    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")});
+    document.querySelectorAll(".filter-bar .tab").forEach(function(x){x.classList.remove("active")});
     t.classList.add("active");
     activeCat = t.getAttribute("data-cat");
     renderGrid();
@@ -764,7 +764,7 @@ $("f").addEventListener("submit", function(e){
   if(!nama) er = "Mohon isi nama lengkapmu.";
   else if(hp.replace(/\D/g, "").length < 9) er = "Mohon isi nomor WhatsApp yang aktif (minimal 9 digit).";
   else if(!$("wil").value) er = "Silakan pilih wilayah layananmu.";
-  else if($("wil").value === "luar") er = "Maaf, saat ini layanan baru ready untuk Kota dan Kabupaten Bogor. Wilayah lain segera menyusul.";
+  else if($("wil").value === "luar") er = "Maaf, saat ini layanan baru ready untuk " + formatReadyNames() + ". Wilayah lain segera menyusul.";
   else if(al.length < 8) er = "Isi alamat lebih lengkap (jalan/patokan) agar tim mudah menemukan lokasi.";
   else if(!tg || tg < $("tgl").min) er = r.s.dr ? "Pilih tanggal hari ini atau setelahnya." : "Pilih tanggal mulai besok atau setelahnya.";
 
@@ -837,15 +837,77 @@ try{
 })();
 
 
-// Data Ketersediaan Layanan di Berbagai Kota
+// Data Ketersediaan Layanan di Berbagai Kota (default fallback sebelum fetch /api/areas)
 var AREAS = [
-  {id:"Bogor", nama:"Kota & Kab. Bogor", status:"ready", badge:"Ready", desc:"Layanan penuh ready: basmi rayap, cuci motor/mobil, kuras toren, bersih rumah, stepin, ojek langganan & pendamping RS."},
-  {id:"Jakarta", nama:"Jakarta", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Fokus operasional masih di Kota & Kabupaten Bogor."},
-  {id:"Depok", nama:"Depok", status:"soon", badge:"Segera Hadir", desc:"Dalam rencana ekspansi wilayah setelah layanan Bogor matang."},
-  {id:"Tangerang", nama:"Tangerang & Tangsel", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Menunggu jadwal pembukaan area baru."},
-  {id:"Bekasi", nama:"Kota & Kab. Bekasi", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Menunggu jadwal pembukaan area baru."},
-  {id:"Bandung", nama:"Bandung & Sekitarnya", status:"soon", badge:"Segera Hadir", desc:"Dalam rencana ekspansi cabang berikutnya."}
+  {id:"Bogor", nama:"Kota & Kab. Bogor", status:"ready", badge:"Ready", desc:"Layanan penuh ready: basmi rayap, cuci motor/mobil, kuras toren, bersih rumah, stepin, ojek langganan & pendamping RS.", wilayahList:["Kota Bogor","Kabupaten Bogor"]},
+  {id:"Jakarta", nama:"Jakarta", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Fokus operasional masih di Kota & Kabupaten Bogor.", wilayahList:["Jakarta"]},
+  {id:"Depok", nama:"Depok", status:"soon", badge:"Segera Hadir", desc:"Dalam rencana ekspansi wilayah setelah layanan Bogor matang.", wilayahList:["Depok"]},
+  {id:"Tangerang", nama:"Tangerang & Tangsel", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Menunggu jadwal pembukaan area baru.", wilayahList:["Tangerang","Tangerang Selatan"]},
+  {id:"Bekasi", nama:"Kota & Kab. Bekasi", status:"soon", badge:"Segera Hadir", desc:"Belum tersedia saat ini. Menunggu jadwal pembukaan area baru.", wilayahList:["Kota Bekasi","Kabupaten Bekasi"]},
+  {id:"Bandung", nama:"Bandung & Sekitarnya", status:"soon", badge:"Segera Hadir", desc:"Dalam rencana ekspansi cabang berikutnya.", wilayahList:["Bandung"]}
 ];
+
+function escHtml(str){
+  return String(str == null ? "" : str)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function formatReadyNames(){
+  var ready = AREAS.filter(function(a){ return a.status === "ready"; }).map(function(a){ return a.nama; });
+  if(!ready.length) return "wilayah terpilih";
+  if(ready.length === 1) return ready[0];
+  if(ready.length === 2) return ready[0] + " & " + ready[1];
+  return ready.slice(0, -1).join(", ") + ", & " + ready[ready.length - 1];
+}
+
+function syncAreaCopyAndWilayah(){
+  var names = formatReadyNames();
+  var hasSoon = AREAS.some(function(a){ return a.status !== "ready"; });
+  $("heroBadge").textContent = "📍 Ready: " + names + (hasSoon ? " • Kota lain segera menyusul" : "");
+  $("heroReadyAreas").textContent = names;
+  $("faqReadyAreas").textContent = names;
+  $("footerReadyAreas").textContent = names;
+
+  var sel = $("wil");
+  var prevVal = sel.value;
+  var savedVal = "";
+  try{ savedVal = localStorage.getItem("tb_user_wil") || ""; }catch(e){}
+  var targetVal = prevVal || savedVal;
+
+  var readyOpts = [];
+  AREAS.forEach(function(a){
+    if(a.status === "ready"){
+      var list = Array.isArray(a.wilayahList) && a.wilayahList.length ? a.wilayahList : [a.nama];
+      list.forEach(function(w){
+        if(readyOpts.indexOf(w) === -1) readyOpts.push(w);
+      });
+    }
+  });
+
+  var html = '<option value="">-- Pilih wilayah --</option>';
+  if(readyOpts.length){
+    html += '<optgroup label="Ready Sekarang">' +
+      readyOpts.map(function(w){ return '<option value="'+escHtml(w)+'">'+escHtml(w)+'</option>'; }).join("") +
+      '</optgroup>';
+  }
+  html += '<optgroup label="Belum Tersedia">' +
+    '<option value="luar">Di luar '+escHtml(names)+' (Segera Menyusul)</option>' +
+    '</optgroup>';
+  sel.innerHTML = html;
+
+  if(targetVal){
+    for(var i=0; i<sel.options.length; i++){
+      if(sel.options[i].value === targetVal){
+        sel.selectedIndex = i;
+        break;
+      }
+    }
+  }
+}
 
 var activeAreaFilter = "semua";
 function renderAreas(){
@@ -855,21 +917,22 @@ function renderAreas(){
   $("areaGrid").innerHTML = list.map(function(a){
     var isR = a.status === "ready";
     return '<div class="area-card '+(isR?'is-ready':'')+'">' +
-      '<div class="area-top"><span class="area-name">'+a.nama+'</span><span class="status-pill '+a.status+'">'+a.badge+'</span></div>' +
-      '<p>'+a.desc+'</p>' +
+      '<div class="area-top"><span class="area-name">'+escHtml(a.nama)+'</span><span class="status-pill '+(isR?'ready':'soon')+'">'+escHtml(isR?'Ready':'Segera Hadir')+'</span></div>' +
+      '<p>'+escHtml(a.desc)+'</p>' +
       (isR
-        ? '<button type="button" class="btn brand sm" data-area-pick="'+a.id+'">Pesan di '+a.id+'</button>'
+        ? '<button type="button" class="btn brand sm" data-area-pick="'+escHtml(a.id)+'" data-area-wil="'+escHtml((a.wilayahList&&a.wilayahList[0])||a.nama)+'">Pesan di '+escHtml(a.id)+'</button>'
         : '<button type="button" class="btn alt sm" disabled style="opacity:.65;cursor:not-allowed">Segera Menyusul</button>') +
     '</div>';
   }).join("");
 
   document.querySelectorAll("[data-area-pick]").forEach(function(btn){
     btn.onclick = function(){
-      var pick = btn.getAttribute("data-area-pick");
+      var pick = btn.getAttribute("data-area-pick") || "";
+      var pickWil = btn.getAttribute("data-area-wil") || "";
       var sel = $("wil");
-      // Cocokkan value option
       for(var i=0; i<sel.options.length; i++){
-        if(sel.options[i].value.toLowerCase().indexOf(pick.toLowerCase()) !== -1){
+        var val = sel.options[i].value;
+        if(val === pickWil || (pick && val.toLowerCase().indexOf(pick.toLowerCase()) !== -1)){
           sel.selectedIndex = i;
           sel.dispatchEvent(new Event("input"));
           break;
@@ -890,9 +953,22 @@ document.querySelectorAll("#areaTabs .tab").forEach(function(t){
 });
 
 // Init
+syncAreaCopyAndWilayah();
 renderAreas();
 renderGrid();
 hitung();
+
+// Muat status area terbaru dari server agar perubahan dari menu pemilik langsung tampil ke pengunjung
+fetch("/api/areas", { cache: "no-store" })
+  .then(function(r){ return r.ok ? r.json() : null; })
+  .then(function(data){
+    if(data && Array.isArray(data.areas) && data.areas.length){
+      AREAS = data.areas;
+      syncAreaCopyAndWilayah();
+      renderAreas();
+    }
+  })
+  .catch(function(){});
 
 // Latar Gelembung Sabun & Kilau Hidup (Interaktif & Lebih Terlihat)
 (function(){
