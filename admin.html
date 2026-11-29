@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel Admin Wilayah — Temanberes</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f8fa;--card:#ffffff;--ink:#0a2f3c;--mute:#4d6a75;--line:#d5e5ea;
+  --brand:#0b7285;--brand-hover:#095c6b;--brand-ink:#ffffff;
+  --sun:#ffc933;--sun-hover:#f5bc1a;--sun-ink:#3a2a00;
+  --tint:#e3f3f6;--ok:#157347;--ok-bg:#e8f6ef;--warn:#b42318;--warn-bg:#fef3f2;
+  box-sizing:border-box;color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08161d;--card:#10262f;--ink:#e6f3f6;--mute:#9bb7c1;--line:#1f3d49;
+    --brand:#3cc3da;--brand-hover:#5cd2e6;--brand-ink:#04222a;
+    --tint:#12333e;--ok:#5fd394;--ok-bg:#113324;--warn:#ff9a8f;--warn-bg:#3a1412;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08161d;--card:#10262f;--ink:#e6f3f6;--mute:#9bb7c1;--line:#1f3d49;
+  --brand:#3cc3da;--brand-hover:#5cd2e6;--brand-ink:#04222a;
+  --tint:#12333e;--ok:#5fd394;--ok-bg:#113324;--warn:#ff9a8f;--warn-bg:#3a1412;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Figtree,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;margin:0;line-height:1.2}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font:800 20px "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo span{color:var(--brand)}
+.logo small{font:700 11px Figtree,sans-serif;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--brand);text-transform:uppercase;letter-spacing:.04em}
+.right{display:flex;align-items:center;gap:8px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:42px;padding:0 18px;border-radius:999px;border:0;
+  font:600 14px Figtree,sans-serif;text-decoration:none;cursor:pointer;
+  background:var(--sun);color:var(--sun-ink);transition:background-color .15s,transform .12s;
+}
+.btn:hover{background:var(--sun-hover);transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.brand{background:var(--brand);color:var(--brand-ink)}
+.btn.brand:hover{background:var(--brand-hover)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.ok:hover{filter:brightness(1.06)}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.alt:hover{border-color:var(--brand);color:var(--brand)}
+.btn.danger{background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand)}
+
+main{padding:32px 0 64px}
+.card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:24px;
+  box-shadow:0 10px 26px -14px rgba(0,0,0,.1);
+}
+.auth-box{max-width:430px;margin:48px auto;display:grid;gap:16px}
+.auth-box p{margin:0;color:var(--mute);font-size:14px}
+
+label{display:grid;gap:6px;font-weight:600;font-size:13.5px}
+input,select,textarea{
+  font:400 14.5px Figtree,sans-serif;color:var(--ink);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:var(--card)}
+
+.msg{padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:600;display:none}
+.msg.show{display:block}
+.msg.err{background:var(--warn-bg);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+
+.dash-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:20px}
+.dash-head p{margin:6px 0 0;color:var(--mute);font-size:14.5px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat-pill{padding:6px 13px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--card)}
+.stat-pill.ready{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+
+.area-list{display:grid;gap:14px}
+.area-item{
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;
+  display:grid;gap:12px;transition:border-color .15s;
+}
+.area-item.is-ready{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.area-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.area-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.area-title h3{font-size:19px}
+.status-pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px}
+.status-pill.ready{background:var(--ok-bg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.status-pill.soon{background:var(--bg);color:var(--mute);border:1px solid var(--line)}
+.area-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.area-desc{margin:0;color:var(--mute);font-size:14px}
+.area-meta{font-size:12.5px;color:var(--mute)}
+.area-meta strong{color:var(--ink)}
+
+.edit-panel{
+  border-top:1px dashed var(--line);padding-top:14px;margin-top:4px;
+  display:none;gap:12px;
+}
+.edit-panel.open{display:grid}
+.row2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:680px){.row2{grid-template-columns:1fr}}
+
+.section-gap{margin-top:24px}
+details.card summary{font-weight:700;cursor:pointer;font-size:15px}
+details.card form{margin-top:16px;display:grid;gap:12px}
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:50;
+  background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;
+  font:600 14px Figtree,sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.22);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Daftar customer */
+.cust-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.cust-head h2{font-size:20px}
+.cust-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cust-tools input{width:220px}
+.cust-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:14px}
+table.cust{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+table.cust th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:10px 12px;background:var(--bg);border-bottom:1.5px solid var(--line)}
+table.cust td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+table.cust td:nth-child(3),table.cust td:nth-child(4){white-space:nowrap;overflow-wrap:normal}
+table.cust tr:last-child td{border-bottom:0}
+table.cust a{color:var(--brand);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.pill.wait{background:var(--warn-bg);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.cust-empty{padding:22px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/admin">Teman<span>beres</span> <small>Menu Pemilik</small></a>
+    <div class="right">
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Ubah tema warna" title="Ganti Terang / Gelap">🌓</button>
+      <a class="btn alt sm" href="/">Lihat Web Publik</a>
+      <button type="button" class="btn alt sm" id="logoutBtn" style="display:none">Keluar</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="loadingView" class="card auth-box">
+    <h2>Memeriksa akses admin...</h2>
+    <p>Mohon tunggu sebentar.</p>
+  </section>
+
+  <section id="setupView" class="card auth-box" style="display:none">
+    <div>
+      <h2>Buat PIN Menu Pemilik</h2>
+      <p>Atur PIN rahasia pertama kali agar hanya Anda yang dapat mengaktifkan atau menonaktifkan wilayah layanan. Pengunjung web biasa hanya melihat halaman publik.</p>
+    </div>
+    <form id="setupForm" style="display:grid;gap:12px">
+      <label>PIN / Kata Sandi Baru (min. 4 karakter)
+        <input id="setupPin" type="password" minlength="4" maxlength="64" autocomplete="new-password" required placeholder="Contoh: 123456">
+      </label>
+      <label>Ulangi PIN
+        <input id="setupPinConfirm" type="password" minlength="4" maxlength="64" autocomplete="new-password" required placeholder="Ketik ulang PIN">
+      </label>
+      <div class="msg err" id="setupErr"></div>
+      <button class="btn brand" type="submit">Simpan PIN & Masuk</button>
+    </form>
+  </section>
+
+  <section id="loginView" class="card auth-box" style="display:none">
+    <div>
+      <h2>Masuk Menu Pemilik</h2>
+      <p>Masukkan PIN admin untuk mengatur wilayah yang aktif (misalnya mengaktifkan Depok saat Anda siap menerima pesanan ke sana).</p>
+    </div>
+    <form id="loginForm" style="display:grid;gap:12px">
+      <label>PIN Admin
+        <input id="loginPin" type="password" autocomplete="current-password" required placeholder="Masukkan PIN Anda">
+      </label>
+      <div class="msg err" id="loginErr"></div>
+      <button class="btn brand" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <section id="dashView" style="display:none">
+    <div class="dash-head">
+      <div>
+        <h1>Pengaturan Wilayah Layanan</h1>
+        <p>Aktifkan kota saat Anda bersedia melayani area tersebut. Perubahan langsung tampil di website publik tanpa menampilkan menu ini kepada pengunjung.</p>
+      </div>
+      <div class="stats" id="statsBar"></div>
+    </div>
+
+    <div class="msg err" id="dashErr" style="margin-bottom:14px"></div>
+
+    <div class="area-list" id="areaList"></div>
+
+    <section class="card section-gap" id="custCard">
+      <div class="cust-head">
+        <div>
+          <h2>Customer Terdaftar</h2>
+          <p class="cust-count" id="custCount" style="margin:4px 0 0;color:var(--mute);font-size:14px"></p>
+        </div>
+        <div class="cust-tools">
+          <input id="custSearch" type="search" placeholder="Cari nama, email, atau WhatsApp" aria-label="Cari customer">
+          <button type="button" class="btn alt sm" id="custRefresh">Segarkan</button>
+        </div>
+      </div>
+      <div class="msg err" id="custErr"></div>
+      <div class="cust-wrap">
+        <table class="cust">
+          <thead><tr><th>Nama</th><th>Email</th><th>WhatsApp</th><th>Daftar</th><th>Status</th></tr></thead>
+          <tbody id="custBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="card section-gap" id="addAreaDetails">
+      <summary>+ Tambah Wilayah Kota Baru</summary>
+      <form id="addAreaForm">
+        <div class="row2">
+          <label>Nama Wilayah
+            <input id="newNama" required maxlength="60" placeholder="Contoh: Cibinong / Sentul">
+          </label>
+          <label>Opsi di Formulir Booking (pisahkan koma jika lebih dari 1)
+            <input id="newWilayah" maxlength="120" placeholder="Contoh: Cibinong, Sentul">
+          </label>
+        </div>
+        <div class="row2">
+          <label>Status Awal
+            <select id="newStatus">
+              <option value="ready">Ready (Langsung Bisa Dipesan)</option>
+              <option value="soon">Segera Hadir</option>
+            </select>
+          </label>
+          <label>Deskripsi Singkat (opsional)
+            <input id="newDesc" maxlength="280" placeholder="Contoh: Layanan penuh ready untuk area Cibinong.">
+          </label>
+        </div>
+        <div>
+          <button class="btn brand sm" type="submit">Tambahkan Wilayah</button>
+        </div>
+      </form>
+    </details>
+
+    <details class="card section-gap" id="pinCard" style="display:none">
+      <summary>Ubah PIN Admin</summary>
+      <form id="changePinForm">
+        <div class="row2">
+          <label>PIN Lama
+            <input id="oldPin" type="password" required>
+          </label>
+          <label>PIN Baru (min. 4 karakter)
+            <input id="newPin" type="password" minlength="4" maxlength="64" required>
+          </label>
+        </div>
+        <div class="msg err" id="pinErr"></div>
+        <div class="msg ok" id="pinOk"></div>
+        <div>
+          <button class="btn alt sm" type="submit">Perbarui PIN</button>
+        </div>
+      </form>
+    </details>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var TOKEN_KEY = "tb_admin_token";
+  var $ = function(id){ return document.getElementById(id); };
+  var currentAreas = [];
+  var envManaged = false;
+
+  // Theme sync
+  $("themeBtn").onclick = function(){
+    var cur = document.documentElement.getAttribute("data-theme");
+    var isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try{ localStorage.setItem("tb-theme", next); }catch(e){}
+  };
+  try{
+    var savedTheme = localStorage.getItem("tb-theme");
+    if(savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+  }catch(e){}
+
+  function getToken(){
+    try{ return sessionStorage.getItem(TOKEN_KEY) || ""; }catch(e){ return ""; }
+  }
+  function setToken(t){
+    try{
+      if(t) sessionStorage.setItem(TOKEN_KEY, t);
+      else sessionStorage.removeItem(TOKEN_KEY);
+    }catch(e){}
+  }
+
+  function showToast(text){
+    var el = $("toast");
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+  }
+
+  function setMsg(id, text){
+    var el = $(id);
+    el.textContent = text || "";
+    el.classList.toggle("show", Boolean(text));
+  }
+
+  function showView(viewId){
+    ["loadingView","setupView","loginView","dashView"].forEach(function(id){
+      $(id).style.display = id === viewId ? (id === "dashView" ? "block" : "grid") : "none";
+    });
+    $("logoutBtn").style.display = viewId === "dashView" ? "inline-flex" : "none";
+  }
+
+  async function api(url, opts){
+    opts = opts || {};
+    var headers = Object.assign({ "Content-Type": "application/json" }, opts.headers || {});
+    var token = getToken();
+    if(token) headers["Authorization"] = "Bearer " + token;
+    var res = await fetch(url, Object.assign({}, opts, { headers: headers }));
+    var data = await res.json().catch(function(){ return {}; });
+    if(!res.ok){
+      if(res.status === 401 && url.indexOf("/api/admin/login") === -1 && url.indexOf("/api/admin/change-pin") === -1){
+        setToken("");
+        showView("loginView");
+      }
+      throw new Error(data.error || "Terjadi kesalahan pada server.");
+    }
+    return data;
+  }
+
+  function renderAreas(){
+    var listEl = $("areaList");
+    listEl.innerHTML = "";
+
+    var readyCount = currentAreas.filter(function(a){ return a.status === "ready"; }).length;
+    var soonCount = currentAreas.length - readyCount;
+    $("statsBar").innerHTML = "";
+    var sReady = document.createElement("span");
+    sReady.className = "stat-pill ready";
+    sReady.textContent = readyCount + " Wilayah Ready";
+    var sSoon = document.createElement("span");
+    sSoon.className = "stat-pill";
+    sSoon.textContent = soonCount + " Segera Hadir";
+    $("statsBar").appendChild(sReady);
+    $("statsBar").appendChild(sSoon);
+
+    currentAreas.forEach(function(area){
+      var isReady = area.status === "ready";
+      var card = document.createElement("div");
+      card.className = "area-item" + (isReady ? " is-ready" : "");
+
+      var head = document.createElement("div");
+      head.className = "area-head";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "area-title";
+      var h3 = document.createElement("h3");
+      h3.textContent = area.nama;
+      var pill = document.createElement("span");
+      pill.className = "status-pill " + area.status;
+      pill.textContent = isReady ? "Ready" : "Segera Hadir";
+      titleWrap.appendChild(h3);
+      titleWrap.appendChild(pill);
+
+      var actions = document.createElement("div");
+      actions.className = "area-actions";
+
+      var toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "btn sm " + (isReady ? "alt" : "ok");
+      toggleBtn.textContent = isReady ? "Nonaktifkan (Segera Hadir)" : "Aktifkan (Ready)";
+      toggleBtn.onclick = async function(){
+        toggleBtn.disabled = true;
+        setMsg("dashErr", "");
+        try{
+          var nextStatus = isReady ? "soon" : "ready";
+          var res = await api("/api/admin/areas/" + encodeURIComponent(area.id), {
+            method: "PUT",
+            body: JSON.stringify({ status: nextStatus })
+          });
+          currentAreas = res.areas;
+          renderAreas();
+          showToast(area.nama + (nextStatus === "ready" ? " sekarang AKTIF (Ready)!" : " diubah ke Segera Hadir."));
+        }catch(err){
+          setMsg("dashErr", err.message);
+          toggleBtn.disabled = false;
+        }
+      };
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn alt sm";
+      editBtn.textContent = "Edit Detail";
+
+      actions.appendChild(toggleBtn);
+      actions.appendChild(editBtn);
+
+      head.appendChild(titleWrap);
+      head.appendChild(actions);
+
+      var descP = document.createElement("p");
+      descP.className = "area-desc";
+      descP.textContent = area.desc;
+
+      var metaDiv = document.createElement("div");
+      metaDiv.className = "area-meta";
+      var metaLabel = document.createTextNode("Opsi di form booking: ");
+      var metaStrong = document.createElement("strong");
+      metaStrong.textContent = (area.wilayahList || [area.nama]).join(", ");
+      metaDiv.appendChild(metaLabel);
+      metaDiv.appendChild(metaStrong);
+
+      var editPanel = document.createElement("form");
+      editPanel.className = "edit-panel";
+
+      var lblNama = document.createElement("label");
+      lblNama.textContent = "Nama Tampilan Kota";
+      var inpNama = document.createElement("input");
+      inpNama.value = area.nama;
+      inpNama.required = true;
+      inpNama.maxLength = 60;
+      lblNama.appendChild(inpNama);
+
+      var lblWil = document.createElement("label");
+      lblWil.textContent = "Opsi di Form Booking (pisahkan dengan koma)";
+      var inpWil = document.createElement("input");
+      inpWil.value = (area.wilayahList || [area.nama]).join(", ");
+      inpWil.required = true;
+      lblWil.appendChild(inpWil);
+
+      var grid2 = document.createElement("div");
+      grid2.className = "row2";
+      grid2.appendChild(lblNama);
+      grid2.appendChild(lblWil);
+
+      var lblDesc = document.createElement("label");
+      lblDesc.textContent = "Deskripsi Wilayah";
+      var inpDesc = document.createElement("textarea");
+      inpDesc.rows = 2;
+      inpDesc.maxLength = 280;
+      inpDesc.value = area.desc;
+      lblDesc.appendChild(inpDesc);
+
+      var editBtns = document.createElement("div");
+      editBtns.className = "area-actions";
+
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "submit";
+      saveBtn.className = "btn brand sm";
+      saveBtn.textContent = "Simpan Perubahan";
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn danger sm";
+      delBtn.textContent = "Hapus Wilayah";
+      delBtn.onclick = async function(){
+        delBtn.disabled = true;
+        setMsg("dashErr", "");
+        try{
+          var res = await api("/api/admin/areas/" + encodeURIComponent(area.id), { method: "DELETE" });
+          currentAreas = res.areas;
+          renderAreas();
+          showToast("Wilayah " + area.nama + " dihapus.");
+        }catch(err){
+          setMsg("dashErr", err.message);
+          delBtn.disabled = false;
+        }
+      };
+
+      editBtns.appendChild(saveBtn);
+      if(currentAreas.length > 1) editBtns.appendChild(delBtn);
+
+      editPanel.appendChild(grid2);
+      editPanel.appendChild(lblDesc);
+      editPanel.appendChild(editBtns);
+
+      editBtn.onclick = function(){
+        editPanel.classList.toggle("open");
+      };
+
+      editPanel.onsubmit = async function(e){
+        e.preventDefault();
+        saveBtn.disabled = true;
+        setMsg("dashErr", "");
+        try{
+          var list = inpWil.value.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+          var res = await api("/api/admin/areas/" + encodeURIComponent(area.id), {
+            method: "PUT",
+            body: JSON.stringify({
+              nama: inpNama.value.trim(),
+              desc: inpDesc.value.trim(),
+              wilayahList: list.length ? list : [inpNama.value.trim()]
+            })
+          });
+          currentAreas = res.areas;
+          renderAreas();
+          showToast("Detail " + inpNama.value.trim() + " disimpan.");
+        }catch(err){
+          setMsg("dashErr", err.message);
+          saveBtn.disabled = false;
+        }
+      };
+
+      card.appendChild(head);
+      card.appendChild(descP);
+      card.appendChild(metaDiv);
+      card.appendChild(editPanel);
+      listEl.appendChild(card);
+    });
+  }
+
+
+  // ===== Daftar customer =====
+  var customers = [];
+
+  function waLink(hp){
+    var d = String(hp || "").replace(/\D/g, "");
+    if(d.length < 9) return "";
+    if(d.indexOf("0") === 0) d = "62" + d.slice(1);
+    return "https://wa.me/" + d;
+  }
+
+  function fmtDate(iso){
+    var d = new Date(iso);
+    if(isNaN(d)) return "-";
+    return d.toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "medium", timeStyle: "short" });
+  }
+
+  function td(child){
+    var cell = document.createElement("td");
+    if(typeof child === "string") cell.textContent = child;
+    else if(child) cell.appendChild(child);
+    return cell;
+  }
+
+  function renderCustomers(){
+    var q = $("custSearch").value.trim().toLowerCase();
+    var rows = customers.filter(function(c){
+      return !q || (c.nama + " " + c.email + " " + c.hp).toLowerCase().indexOf(q) !== -1;
+    });
+    var verified = customers.filter(function(c){ return c.emailVerified; }).length;
+    $("custCount").textContent = customers.length + " customer" + (customers.length ? " (" + verified + " sudah verifikasi email)" : "");
+
+    var body = $("custBody");
+    body.innerHTML = "";
+    if(!rows.length){
+      var tr = document.createElement("tr");
+      var cell = td(customers.length ? "Tidak ada hasil untuk pencarian itu." : "Belum ada customer yang mendaftar.");
+      cell.colSpan = 5; cell.className = "cust-empty";
+      tr.appendChild(cell); body.appendChild(tr);
+      return;
+    }
+    rows.forEach(function(c){
+      var tr = document.createElement("tr");
+      tr.appendChild(td(c.nama));
+      tr.appendChild(td(c.email));
+      var wa = waLink(c.hp), hpCell;
+      if(wa){
+        hpCell = document.createElement("a");
+        hpCell.href = wa; hpCell.target = "_blank"; hpCell.rel = "noopener"; hpCell.textContent = c.hp;
+      } else {
+        hpCell = document.createTextNode(c.hp || "-");
+      }
+      var hpTd = document.createElement("td"); hpTd.appendChild(hpCell); tr.appendChild(hpTd);
+      tr.appendChild(td(fmtDate(c.createdAt)));
+      var pill = document.createElement("span");
+      pill.className = "pill " + (c.emailVerified ? "ok" : "wait");
+      pill.textContent = c.emailVerified ? "Terverifikasi" : "Belum verifikasi";
+      tr.appendChild(td(pill));
+      body.appendChild(tr);
+    });
+  }
+
+  async function loadCustomers(){
+    setMsg("custErr", "");
+    try{
+      var data = await api("/api/admin/customers");
+      customers = data.customers || [];
+      renderCustomers();
+    }catch(err){
+      setMsg("custErr", err.message);
+    }
+  }
+  $("custSearch").addEventListener("input", renderCustomers);
+  $("custRefresh").onclick = function(){ loadCustomers().then(function(){ showToast("Daftar customer diperbarui."); }); };
+
+  async function loadDashboard(){
+    var data = await api("/api/areas");
+    currentAreas = data.areas || [];
+    renderAreas();
+    $("pinCard").style.display = envManaged ? "none" : "block";
+    showView("dashView");
+    loadCustomers();
+  }
+
+  async function init(){
+    try{
+      var st = await api("/api/admin/status");
+      envManaged = Boolean(st.envManaged);
+      if(!st.configured){
+        showView("setupView");
+      } else if(!st.authenticated){
+        showView("loginView");
+      } else {
+        await loadDashboard();
+      }
+    }catch(err){
+      showView("loginView");
+      setMsg("loginErr", err.message);
+    }
+  }
+
+  $("setupForm").onsubmit = async function(e){
+    e.preventDefault();
+    setMsg("setupErr", "");
+    var pin = $("setupPin").value.trim();
+    var confirmPin = $("setupPinConfirm").value.trim();
+    if(pin.length < 4){ setMsg("setupErr", "PIN minimal 4 karakter."); return; }
+    if(pin !== confirmPin){ setMsg("setupErr", "Konfirmasi PIN tidak sama."); return; }
+    try{
+      var res = await api("/api/admin/setup", {
+        method: "POST",
+        body: JSON.stringify({ pin: pin })
+      });
+      setToken(res.token);
+      await loadDashboard();
+      showToast("PIN berhasil dibuat!");
+    }catch(err){
+      setMsg("setupErr", err.message);
+    }
+  };
+
+  $("loginForm").onsubmit = async function(e){
+    e.preventDefault();
+    setMsg("loginErr", "");
+    try{
+      var res = await api("/api/admin/login", {
+        method: "POST",
+        body: JSON.stringify({ pin: $("loginPin").value.trim() })
+      });
+      setToken(res.token);
+      $("loginPin").value = "";
+      await loadDashboard();
+    }catch(err){
+      setMsg("loginErr", err.message);
+    }
+  };
+
+  $("logoutBtn").onclick = async function(){
+    try{ await api("/api/admin/logout", { method: "POST" }); }catch(e){}
+    setToken("");
+    showView("loginView");
+  };
+
+  $("addAreaForm").onsubmit = async function(e){
+    e.preventDefault();
+    setMsg("dashErr", "");
+    var nama = $("newNama").value.trim();
+    var wilStr = $("newWilayah").value.trim();
+    var list = wilStr ? wilStr.split(",").map(function(s){ return s.trim(); }).filter(Boolean) : [nama];
+    try{
+      var res = await api("/api/admin/areas", {
+        method: "POST",
+        body: JSON.stringify({
+          nama: nama,
+          status: $("newStatus").value,
+          desc: $("newDesc").value.trim(),
+          wilayahList: list
+        })
+      });
+      currentAreas = res.areas;
+      renderAreas();
+      $("addAreaForm").reset();
+      $("addAreaDetails").open = false;
+      showToast("Wilayah " + nama + " ditambahkan!");
+    }catch(err){
+      setMsg("dashErr", err.message);
+    }
+  };
+
+  $("changePinForm").onsubmit = async function(e){
+    e.preventDefault();
+    setMsg("pinErr", "");
+    setMsg("pinOk", "");
+    try{
+      await api("/api/admin/change-pin", {
+        method: "POST",
+        body: JSON.stringify({
+          currentPin: $("oldPin").value.trim(),
+          newPin: $("newPin").value.trim()
+        })
+      });
+      $("changePinForm").reset();
+      setMsg("pinOk", "PIN admin berhasil diperbarui.");
+    }catch(err){
+      setMsg("pinErr", err.message);
+    }
+  };
+
+  init();
+})();
+</script>
+</body>
+</html>
