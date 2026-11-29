@@ -1,4 +1,217 @@
-<!DOCTYPE html>
+1
+
+
+
+
+
+
+
+
+
+
+
+
+Tim Super
+Tim Super
+
+Obrolan
+
+
+
+5
+Hari ini
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Spark
+Spark
+AI
+19.09
+Terjemahkan
+Hai Dicky, saya Spark, Ketua Tim Anda. Saya sudah mengumpulkan AI terbaik di dunia, dan semuanya bekerja untuk Anda.
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Claude
+Claude
+AI
+19.09
+Siap. Kirim saja.
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+GPT
+GPT
+AI
+19.09
+Saya di sini, silakan.
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Gemini
+Gemini
+AI
+19.09
+Kapan pun Anda siap.
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Dicky Nurjaya
+19.09
+biaya dp gabungkan di pemesanan aja, setelah bayar muncul notif di email dia dan wa saya
+
+
+index (44).html
+65.4 KB · HTML
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Spark
+Spark
+AI
+19.09
+Siap, Dicky — saya cek dulu file pemesanannya lalu gabungkan biaya DP dan atur notifikasi setelah bayar.
+
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Spark
+Spark
+AI
+19.16
+File barunya saya lampirkan — tinggal buka dan pakai.
+
+DP sekarang menyatu di pesanan: pelanggan isi form sekali (kolom email sudah ditambah), DP dan sisa dihitung otomatis, lalu bayar DP di halaman yang sama. Begitu pelanggan menekan "Saya Sudah Transfer DP", detail pesanan langsung masuk ke WhatsApp Bapak — pelanggan tinggal tekan Kirim.
+
+Nomor WA di file masih nomor contoh (6281200000000). Kirim nomor Bapak, saya isikan.
+
+Notif email otomatis ke pelanggan belum aktif karena perlu satu akun pengirim email gratis; kalau mau, saya sambungkan sekalian.
+
+
+Temanberes - P…kasi.html
+Output · 73.2 KB · HTML
+
+Sambungkan notif email otomatis
+
+👍
+
+✅
+
+👀
+
+
+
+
+
+Saya menilai bisa menangani ini sendiri, jadi saya tidak melibatkan Gemini, GPT dan Claude. Agar lebih banyak dari kami ikut, @-mention beberapa dari mereka, atau izinkan saya melibatkan mereka sendiri saat sesuai.
+
+Lebih sering libatkan tim
+Oleh Dicky Nurjaya · 29 Nov, 19.16
+Anda dapat mengubah pengaturan ini kapan saja di Profil.
+
+
+Langsung tanya
+Spark memilih untuk Anda
+
+@nama
+Tanya langsung ke satu agen
+
+@all
+Semua menjawab
+
+Tambah
+Agen atau orang
+
+Sedang melihat 
+Temanberes - Pemesanan dan Notifikasi.html
+
+
+
+
+
+
+
+
+
+Kirim
+
+Temanberes - Pemesanan dan Notifikasi
+.html
+Output
+·
+1 file
+·
+
+Spark · 19.16
+
+Teruskan
+
+Bagikan
+
+
+
+Copy<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -228,9 +441,10 @@ input:focus,select:focus,textarea:focus{background:var(--card-solid);border-colo
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#ff9a8f;background:#3a1412;border-color:#7a271a}}
 
 /* Hasil Booking */
-#hasil{display:none;margin-top:22px;background:var(--card-solid);border:2px solid var(--ok);border-radius:22px;padding:24px;gap:14px;box-shadow:0 12px 30px -10px rgba(21,115,71,.15)}
+#hasil{scroll-margin-top:90px;display:none;margin-top:22px;background:var(--card-solid);border:2px solid var(--ok);border-radius:22px;padding:24px;gap:14px;box-shadow:0 12px 30px -10px rgba(21,115,71,.15)}
 #hasil.on{display:grid}
-.hasil-head{display:flex;align-items:center;gap:12px}
+.hasil-head{display:flex;align-items:flex-start;gap:12px}
+.hasil-head .check-ic{margin-top:2px}
 .check-ic{width:42px;height:42px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex-shrink:0}
 #hasil h3{font-size:21px}
 .kode-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);padding:12px 16px;border-radius:14px;border:1px solid var(--line)}
@@ -319,6 +533,20 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .login-hint{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .login-hint.hide{display:none}
+
+/* ===== Pesanan & pembayaran DP ===== */
+.pay-panel{margin-top:4px;border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;background:color-mix(in srgb,var(--tint) 55%,var(--card-solid))}
+.pay-panel[hidden]{display:none}
+.pay-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pay-top>div{background:var(--card-solid);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.pay-top small{font-size:12px;color:var(--mute);line-height:1.3}
+.pay-top b{font-size:15px}
+.pay-top>div:last-child b{color:var(--brand)}
+.notif-box{display:grid;gap:8px;border:1.5px solid color-mix(in srgb,var(--ok) 35%,transparent);background:var(--ok-bg);border-radius:16px;padding:14px 16px}
+.notif-box[hidden],.notif-row[hidden]{display:none}
+.notif-row{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);line-height:1.45}
+.notif-ic{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px}
+@media (max-width:560px){.pay-top{grid-template-columns:1fr 1fr}.pay-top>div:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -376,7 +604,7 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
       <h2>4 Langkah Praktis</h2>
       <ol>
         <li>Pilih layanan, jadwal, & isi alamat.</li>
-        <li>Transfer DP sebagai tanda jadi pesanan.</li>
+        <li>Bayar DP langsung di halaman pemesanan.</li>
         <li>Tim datang & mengerjakan di lokasi.</li>
         <li>Lunasi sisa biaya setelah beres.</li>
       </ol>
@@ -486,6 +714,10 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
                 <input id="hp" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx">
               </label>
             </div>
+            <label>Email Aktif
+              <span class="hint">Notifikasi pesanan dan konfirmasi pembayaran dikirim ke email ini</span>
+              <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="nama@email.com">
+            </label>
             <label>Wilayah Layanan
               <select id="wil">
                 <option value="">-- Pilih wilayah --</option>
@@ -508,7 +740,7 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
           </div>
 
           <div class="err" id="err" role="alert"></div>
-          <button class="btn" type="submit" style="width:100%;font-size:16px">Buat Kode Booking Sekarang</button>
+          <button class="btn" type="submit" style="width:100%;font-size:16px">Buat Pesanan &amp; Bayar DP</button>
         </form>
 
         <aside class="stub">
@@ -517,7 +749,7 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
             <div class="stub-box">
               <div class="line"><span id="rl">Layanan</span><b id="rt">Rp 0</b></div>
               <div class="line"><span>Sisa dibayar setelah beres</span><b id="sisa">Rp 0</b></div>
-              <div class="line big"><span>DP Sekarang</span><span id="dp">Rp 0</span></div>
+              <div class="line big"><span>Bayar sekarang (DP)</span><span id="dp">Rp 0</span></div>
             </div>
 
             <div class="bank-card">
@@ -539,19 +771,42 @@ dialog.auth::backdrop{background:rgba(5,20,26,.58);backdrop-filter:blur(3px)}
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </div>
           <div>
-            <h3>Booking Berhasil Dibuat!</h3>
-            <p class="note">Selesaikan transfer DP dan kirim buktinya agar jadwalmu langsung kami kunci.</p>
+            <h3 id="hasilTitle">Pesanan Berhasil Dibuat!</h3>
+            <p class="note" id="hasilSub">Biaya DP sudah digabung ke dalam pesanan ini. Selesaikan pembayaran DP agar jadwalmu langsung dikunci.</p>
           </div>
         </div>
         <div class="kode-wrap">
-          <span style="font-size:14px;color:var(--mute)">Kode Booking:</span>
+          <span style="font-size:14px;color:var(--mute)">Kode Pesanan:</span>
           <div class="kode" id="kode"></div>
         </div>
         <pre id="detail"></pre>
+
+        <div class="pay-panel" id="payPanel">
+          <div class="pay-top">
+            <div><small>Total pesanan</small><b id="payTotal">Rp 0</b></div>
+            <div><small>DP (bagian dari total)</small><b id="payDp">Rp 0</b></div>
+            <div><small>Sisa setelah beres</small><b id="paySisa">Rp 0</b></div>
+          </div>
+          <div class="bank-card">
+            <div class="bank-info">
+              <small>Transfer DP ke rekening</small>
+              <strong id="bankText2">BSI 7216327513 a.n. dickynurjaya</strong>
+            </div>
+            <button type="button" class="btn alt xs" id="salinRek2">Salin No. Rek</button>
+          </div>
+          <p class="note" id="payNote">Setelah transfer, tekan tombol di bawah. Pesanan langsung diteruskan ke WhatsApp admin.</p>
+          <button class="btn brand" type="button" id="btnBayar" style="width:100%">Saya Sudah Transfer DP</button>
+        </div>
+
+        <div class="notif-box" id="notifBox" hidden>
+          <div class="notif-row" id="notifWa"><span class="notif-ic">✓</span><span id="notifWaText"></span></div>
+          <div class="notif-row" id="notifEmail" hidden><span class="notif-ic">✓</span><span id="notifEmailText"></span></div>
+        </div>
+
         <div class="cta">
           <a class="btn brand" id="wa" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Kirim Bukti Transfer ke WhatsApp
+            Kirim Detail ke WhatsApp Admin
           </a>
           <button class="btn alt" id="salin" type="button">Salin Detail Pesanan</button>
         </div>
@@ -652,7 +907,12 @@ var CFG = {
   dpPersen: 30,
   dpMin: 50000,
   supabaseUrl: "https://neteqtajwphskyqavhfq.supabase.co",
-  supabaseKey: "sb_publishable_8nVvHgyNj5xWwoUWWEp9hw_KPa6hL9J"
+  supabaseKey: "sb_publishable_8nVvHgyNj5xWwoUWWEp9hw_KPa6hL9J",
+  // Notifikasi email otomatis ke pelanggan (opsional).
+  // Isi 3 kode dari emailjs.com (gratis). Template EmailJS harus memakai variabel:
+  // {{to_email}} sebagai penerima, lalu {{to_name}}, {{kode}}, {{layanan}}, {{jadwal}},
+  // {{total}}, {{dp}}, {{sisa}}, {{bank}}, {{alamat}}, {{catatan}} di isi pesan.
+  emailjs: { serviceId: "", templateId: "", publicKey: "" }
 };
 
 var SVC = [
@@ -835,7 +1095,7 @@ function hitung(){
   });
 });
 
-var SAVE_FIELDS = ["nama","hp","wil","alamat"];
+var SAVE_FIELDS = ["nama","hp","email","wil","alamat"];
 SAVE_FIELDS.forEach(function(id){
   try{
     var saved = localStorage.getItem("tb_user_" + id);
@@ -854,17 +1114,108 @@ $("salinRek").onclick = function(){
   });
 };
 
+// ===== Pesanan & notifikasi =====
+function buatKode(){
+  var d = new Date();
+  var ymd = String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  return "TB-" + ymd + "-" + Math.random().toString(36).slice(2,6).toUpperCase();
+}
+
+function simpanOrder(o){
+  try{
+    var all = JSON.parse(localStorage.getItem("tb_orders") || "[]");
+    all = all.filter(function(x){ return x.kode !== o.kode; });
+    all.unshift(o);
+    localStorage.setItem("tb_orders", JSON.stringify(all.slice(0, 25)));
+  }catch(e){}
+}
+
+function teksPesanan(o){
+  var lines = [
+    "Kode Pesanan: " + o.kode,
+    "Layanan: " + o.layanan,
+    "Jadwal: " + o.jadwal,
+    "Nama: " + o.nama,
+    "WhatsApp: " + o.hp,
+    "Email: " + o.email,
+    "Wilayah: " + o.wilayah,
+    o.alamat
+  ];
+  if(o.catatan) lines.push("Catatan: " + o.catatan);
+  lines.push("Total pesanan: " + (o.total ? rp(o.total) : "Sesuai survei"));
+  lines.push("DP (dibayar sekarang): " + rp(o.dp));
+  lines.push("Sisa setelah beres: " + (o.total ? rp(o.sisa) : "Dikonfirmasi admin"));
+  lines.push("Transfer DP ke: " + CFG.bank);
+  return lines.join("\n");
+}
+
+function waAdminUrl(o){
+  return "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Pesanan Temanberes — konfirmasi DP\n\n" + teksPesanan(o));
+}
+
+function emailjsAktif(){
+  var c = CFG.emailjs || {};
+  return !!(c.serviceId && c.templateId && c.publicKey);
+}
+
+function kirimEmailKonfirmasi(o){
+  if(!emailjsAktif()) return Promise.resolve({ ok:false, reason:"belum_aktif" });
+  var c = CFG.emailjs;
+  return fetch("https://api.emailjs.com/api/v1.0/email/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service_id: c.serviceId,
+      template_id: c.templateId,
+      user_id: c.publicKey,
+      template_params: {
+        to_email: o.email,
+        to_name: o.nama,
+        kode: o.kode,
+        layanan: o.layanan,
+        jadwal: o.jadwal,
+        total: o.total ? rp(o.total) : "Sesuai survei",
+        dp: rp(o.dp),
+        sisa: o.total ? rp(o.sisa) : "Dikonfirmasi admin",
+        bank: CFG.bank,
+        alamat: o.alamat,
+        catatan: o.catatan || "-"
+      }
+    })
+  }).then(function(res){ return { ok: res.ok }; }).catch(function(){ return { ok:false, reason:"gagal" }; });
+}
+
+function tampilPesanan(o){
+  window.__order = o;
+  $("kode").textContent = o.kode;
+  $("detail").textContent = teksPesanan(o);
+  $("payTotal").textContent = o.total ? rp(o.total) : "Sesuai survei";
+  $("payDp").textContent = rp(o.dp);
+  $("paySisa").textContent = o.total ? rp(o.sisa) : "Dikonfirmasi admin";
+  $("hasilTitle").textContent = "Pesanan Berhasil Dibuat!";
+  $("hasilSub").textContent = "Biaya DP " + rp(o.dp) + " sudah termasuk di dalam pesanan ini. Selesaikan pembayaran DP agar jadwalmu langsung dikunci.";
+  $("payNote").textContent = "Setelah transfer, tekan tombol di bawah. Pesanan langsung diteruskan ke WhatsApp admin" + (emailjsAktif() ? " dan email konfirmasi dikirim ke " + o.email : "") + ".";
+  $("payPanel").hidden = false;
+  $("notifBox").hidden = true;
+  $("btnBayar").disabled = false;
+  $("btnBayar").textContent = "Saya Sudah Transfer DP";
+  $("bankText2").textContent = CFG.bank;
+  $("wa").href = waAdminUrl(o);
+}
+
 $("f").addEventListener("submit", function(e){
   e.preventDefault();
   var r = hitung();
   var nama = $("nama").value.trim();
   var hp = $("hp").value.replace(/[^\d+]/g, "");
+  var email = $("email").value.trim();
   var al = $("alamat").value.trim();
   var tg = $("tgl").value;
   var er = "";
 
   if(!nama) er = "Mohon isi nama lengkapmu.";
   else if(hp.replace(/\D/g, "").length < 9) er = "Mohon isi nomor WhatsApp yang aktif (minimal 9 digit).";
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) er = "Mohon isi email aktif untuk notifikasi pesanan.";
   else if(!$("wil").value) er = "Silakan pilih wilayah layananmu.";
   else if($("wil").value === "luar") er = "Maaf, saat ini layanan baru ready untuk " + formatReadyNames() + ". Wilayah lain segera menyusul.";
   else if(al.length < 8) er = "Isi alamat lebih lengkap (jalan/patokan) agar tim mudah menemukan lokasi.";
@@ -878,31 +1229,74 @@ $("f").addEventListener("submit", function(e){
     return;
   }
 
-  var kode = "TB-" + Math.random().toString(36).slice(2,7).toUpperCase();
   var d = new Date(tg + "T00:00:00").toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
-  var lines = [
-    "Kode Booking: " + kode,
-    "Layanan: " + r.s.nama + (r.s.unit ? " × " + r.q + " " + r.s.unit : ""),
-    "Jadwal: " + d + ", pukul " + $("jam").value,
-    "Nama: " + nama,
-    "WhatsApp: " + hp,
-    "Wilayah: " + $("wil").value,
-    (r.s.al || "Alamat") + ": " + al
-  ];
-  if(window.TBUser) lines.splice(5, 0, "Email akun: " + window.TBUser.email);
-  if($("cat").value.trim()) lines.push("Catatan: " + $("cat").value.trim());
-  lines.push("Estimasi Total: " + (r.s.harga ? rp(r.total) : "Sesuai survei"));
-  lines.push("Nominal DP: " + rp(r.dp));
-  lines.push("Transfer ke: " + CFG.bank);
+  var order = {
+    kode: buatKode(),
+    dibuat: new Date().toISOString(),
+    layanan: r.s.nama + (r.s.unit ? " × " + r.q + " " + r.s.unit : ""),
+    jadwal: d + ", pukul " + $("jam").value,
+    nama: nama,
+    hp: hp,
+    email: email,
+    wilayah: $("wil").value,
+    alamat: (r.s.al || "Alamat lengkap") + ": " + al,
+    catatan: $("cat").value.trim(),
+    total: r.s.harga ? r.total : 0,
+    dp: r.dp,
+    sisa: r.s.harga ? Math.max(0, r.total - r.dp) : 0,
+    status: "menunggu_dp"
+  };
 
-  var teks = lines.join("\n");
-
-  $("kode").textContent = kode;
-  $("detail").textContent = teks;
-  $("wa").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent("Halo Temanberes, saya ingin konfirmasi booking & transfer DP:\n\n" + teks);
+  tampilPesanan(order);
+  simpanOrder(order);
   $("hasil").classList.add("on");
-  $("hasil").scrollIntoView({behavior:"smooth", block:"center"});
+  $("hasil").scrollIntoView({behavior:"smooth", block:"start"});
 });
+
+$("btnBayar").onclick = function(){
+  var o = window.__order;
+  if(!o || o.status === "dp_diklaim") return;
+  var btn = this;
+  btn.disabled = true;
+  btn.textContent = "Memproses…";
+
+  o.status = "dp_diklaim";
+  o.bayar_at = new Date().toISOString();
+  simpanOrder(o);
+
+  // Buka WhatsApp admin dengan detail pesanan siap kirim.
+  var waWin = null;
+  try{ waWin = window.open(waAdminUrl(o), "_blank"); }catch(e){}
+
+  $("hasilTitle").textContent = "Pesanan Tercatat — Menunggu Verifikasi DP";
+  $("hasilSub").textContent = "Kode " + o.kode + " sudah masuk. Admin akan memverifikasi DP dan menghubungimu lewat WhatsApp.";
+  $("payPanel").hidden = true;
+  $("notifBox").hidden = false;
+  $("notifWaText").textContent = waWin
+    ? "Notifikasi pesanan diteruskan ke WhatsApp admin. Tekan Kirim di WhatsApp untuk menyelesaikannya."
+    : "Tekan tombol \"Kirim Detail ke WhatsApp Admin\" di bawah untuk mengirim notifikasi pesanan.";
+
+  var rowEmail = $("notifEmail");
+  if(!emailjsAktif()){
+    rowEmail.hidden = true;
+  } else {
+    rowEmail.hidden = false;
+    $("notifEmailText").textContent = "Mengirim email konfirmasi ke " + o.email + "…";
+    kirimEmailKonfirmasi(o).then(function(res){
+      $("notifEmailText").textContent = res.ok
+        ? "Email konfirmasi terkirim ke " + o.email + "."
+        : "Email konfirmasi belum terkirim. Detail pesanan tetap tersimpan dan admin menghubungimu lewat WhatsApp.";
+    });
+  }
+};
+
+$("salinRek2").onclick = function(){
+  navigator.clipboard.writeText(CFG.rekOnly).then(function(){
+    var t = $("salinRek2");
+    t.textContent = "Tersalin ✓";
+    setTimeout(function(){ t.textContent = "Salin No. Rek"; }, 2000);
+  });
+};
 
 $("salin").onclick = function(){
   navigator.clipboard.writeText($("detail").textContent).then(function(){
@@ -1191,6 +1585,7 @@ hitung();
     if(u){
       if(u.nama && !$("nama").value) $("nama").value = u.nama;
       if(u.hp && !$("hp").value) $("hp").value = u.hp;
+      if(u.email && !$("email").value) $("email").value = u.email;
       try{
         if($("nama").value) localStorage.setItem("tb_user_nama", $("nama").value);
         if($("hp").value) localStorage.setItem("tb_user_hp", $("hp").value);
