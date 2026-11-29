@@ -1,2 +1,0 @@
-# TemanBeres
-pelayanan jasa dll
