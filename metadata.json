@@ -1,0 +1,8 @@
+{
+  "name": "Temanberes",
+  "description": "Jasa kebersihan rumah, cuci kendaraan, kuras toren, bantu pindahan, ojek langganan, stepin motor mogok, dan pendamping rumah sakit di Bogor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
